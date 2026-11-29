@@ -4,6 +4,8 @@ metadata:
   name: vaultwarden
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: vaultwarden
@@ -29,6 +31,8 @@ spec:
             secretKeyRef:
               name: vaultwarden-db
               key: password
+        - name: HTTP_REQUEST_BLOCK_NON_GLOBAL_IPS
+          value: "false"
         volumeMounts:
         - name: vaultwarden-data
           mountPath: /data

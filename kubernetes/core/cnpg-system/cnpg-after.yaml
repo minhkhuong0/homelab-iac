@@ -49,3 +49,7 @@ spec:
         login: true
         passwordSecret:
           name: paperless-db
+      - name: authentik
+        login: true
+        passwordSecret:
+          name: authentik-db

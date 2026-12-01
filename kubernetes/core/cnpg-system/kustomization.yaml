@@ -8,6 +8,7 @@ resources:
   - joplin-db-external-secret.yaml
   - kurz-db-external-secret.yaml
   - paperless-db-external-secret.yaml
+  - authentik-db-external-secret.yaml
   - object-store.yaml
   - daily-scheduled-backup.yaml
   - cnpg-after.yaml

@@ -45,3 +45,7 @@ spec:
         login: true
         passwordSecret:
           name: kurz-db
+      - name: paperless
+        login: true
+        passwordSecret:
+          name: paperless-db

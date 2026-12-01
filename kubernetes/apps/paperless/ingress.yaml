@@ -4,7 +4,6 @@ metadata:
   name: paperless
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
-
 spec:
   rules:
   - host: paperless.nhmk.de

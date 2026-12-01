@@ -4,7 +4,7 @@ metadata:
   name: paperless
 spec:
   selector:
-    app: service
+    app: paperless
   ports:
     - port: 8000
       targetPort: 8000

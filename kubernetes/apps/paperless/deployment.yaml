@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paperless
+  labels:
+    app: paperless
+spec:
+  selector:
+    matchLabels:
+      app: paperless
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: paperless
+    spec:
+      containers:
+      - name: paperless
+        image: ghcr.io/paperless-ngx/paperless-ngx:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: PAPERLESS_URL
+          value: https://paperless.nhmk.de
+        - name: PAPERLESS_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: paperless-key
+              key: key
+        - name: PAPERLESS_DBHOST
+          value: prod-rw.cnpg-system.svc.cluster.local
+        - name: PAPERLESS_DBENGINE
+          value: postgresql
+        - name: PAPERLESS_DBPASS
+          valueFrom:
+            secretKeyRef:
+              name: paperless-db
+              key: password
+        - name: PAPERLESS_REDIS
+          value: redis://valkey:6379
+        volumeMounts:
+        - name: paperless-data
+          mountPath: /usr/src/paperless
+      volumes:
+      - name: paperless-data
+        persistentVolumeClaim:
+          claimName: paperless

@@ -4,6 +4,8 @@ metadata:
   name: forgejo
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: forgejo
@@ -49,6 +51,12 @@ spec:
             value: "2222"
           - name: FORGEJO__webhook__ALLOWED_HOST_LIST
             value: "10.43.0.0/16, *.nhmk.de"
+          - name: FORGEJO__service__ENABLE_BASIC_AUTHENTICATION
+            value: "false"
+          - name: FORGEJO__service__ENABLE_INTERNAL_SIGNIN
+            value: "false"
+          - name: FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION
+            value: "true"
         volumeMounts:
         - name: forgejo-data
           mountPath: /data

@@ -14,13 +14,16 @@ spec:
       kubernetesCRD:
         allowCrossNamespace: true
     metrics:
+      addInternals: true
       prometheus:
+        addRoutersLabels: true
         service:
           enabled: true
         serviceMonitor:
           enabled: true
           additionalLabels:
             release: kube-prometheus-stack
+          honorLabels: true
     ports:
       forgejo-ssh:
         port: 2222

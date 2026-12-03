@@ -11,3 +11,6 @@ spec:
     services:
     - name: argocd-server
       port: 80
+    middlewares:
+    - name: authentik
+      namespace: authentik

@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: otf
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: otfd
+    repoURL: https://leg100.github.io/otf-charts
+    targetRevision: 0.4.2
+    helm:
+      values: |
+        database: postgres://otf@prod-rw.cnpg-system.svc.cluster.local/otf
+        databasePasswordFromSecret:
+          name: otf
+          key: password
+        secretFromSecret:
+          name: otf
+          key: secret
+        oidc:
+          name: authentik
+          clientID: ksqRQjhonG0HXIaJSrHQ48ZXRzz0ZQZ1CVAToWMR
+          clientSecretFromSecret:
+            name: otf
+            key: oidc-client-secret
+          issuerURL: https://authentik.nhmk.de/application/o/otf/
+        ingress:
+          enabled: true
+          annotations:
+            traefik.ingress.kubernetes.io/router.entrypoints: websecure
+            traefik.ingress.kubernetes.io/router.middlewares: authentik-authentik@kubernetescrd
+          hosts:
+            - otf.nhmk.de
+          path: /
+          pathType: ImplementationSpecific
+        hostname: otf.nhmk.de
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: otf
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

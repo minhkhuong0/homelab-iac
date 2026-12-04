@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: otf
+  namespace: cnpg-system
+spec:
+  name: otf
+  owner: otf
+  cluster:
+    name: prod

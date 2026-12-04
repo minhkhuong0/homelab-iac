@@ -53,3 +53,7 @@ spec:
         login: true
         passwordSecret:
           name: authentik-db
+      - name: otf
+        login: true
+        passwordSecret:
+          name: otf-db

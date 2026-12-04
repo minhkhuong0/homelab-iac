@@ -20,6 +20,7 @@ My monorepo for my personal fully declarative 5 nodes Kubernetes setup.
 - [x] Longhorn backup
 - [x] Monitoring
 - [x] LLM Gateway with agentgateway
+- [x] Authentik SSO and forward auth
 - [ ] GatewayAPI for traefik
 - [ ] Auto upgrades
 - [ ] Testing environment

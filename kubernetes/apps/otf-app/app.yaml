@@ -34,6 +34,11 @@ spec:
           path: /
           pathType: ImplementationSpecific
         hostname: otf.nhmk.de
+        runner:
+          cacheVolume:
+            enabled: true
+            size: 6Gi
+            storageClass: longhorn-single
   destination:
     server: https://kubernetes.default.svc
     namespace: otf

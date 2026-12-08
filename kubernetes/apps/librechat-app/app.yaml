@@ -28,6 +28,8 @@ spec:
                       - nvidia/z-ai/glm-5.3-flash
                       - nvidia/moonshotai/kimi-k3.1-pro
                       - ollama/qwen3.5:9b
+                      - gemini/gemini-4-hydrogen
+                      - gemini/gemini-3.7-flash
                     fetch: false
                   titleConvo: true
                   titleModel: 'current_model'

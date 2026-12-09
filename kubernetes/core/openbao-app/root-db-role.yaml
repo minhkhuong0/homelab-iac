@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: root
+  namespace: cnpg-system
+spec:
+  cluster:
+    name: prod
+  name: openbaoroot
+  login: true
+  createrole: true
+  clientCertificate:
+    enabled: true
+  password:
+    mode: setNull

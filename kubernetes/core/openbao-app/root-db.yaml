@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: root
+  namespace: cnpg-system
+spec:
+  name: openbaoroot
+  owner: openbaoroot
+  cluster:
+    name: prod

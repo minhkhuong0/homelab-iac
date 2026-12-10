@@ -48,7 +48,7 @@ spec:
             ciCatalogBundles:
               enabled: true
               bucket: gitlab-ci-catalog-bundles
-          insatllCertmanager: false
+        insatllCertmanager: false
   destination:
     server: https://kubernetes.default.svc
     namespace: gitlab

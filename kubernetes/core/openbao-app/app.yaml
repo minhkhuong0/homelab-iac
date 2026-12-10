@@ -26,9 +26,16 @@ spec:
               secret:
                 defaultMode: 420
                 secretName: openbao-tls
+            - name: cnpg-prod-client-cert
+              secret:
+                defaultMode: 400
+                secretName: cnpg-cert
           volumeMounts:
             - mountPath: /openbao/userconfig/openbao-server-tls
               name: userconfig-openbao-server-tls
+              readOnly: true
+            - mountPath: /openbao/tls/cnpg-prod
+              name: cnpg-prod-client-cert
               readOnly: true
           extraEnvironmentVars:
             BAO_CACERT: /openbao/userconfig/openbao-server-tls/ca.crt

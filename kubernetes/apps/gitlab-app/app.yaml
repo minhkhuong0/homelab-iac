@@ -1,0 +1,62 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitlab
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: gitlab
+    repoURL: https://charts.gitlab.io/
+    targetRevision: 10.6.4
+    helm:
+      values: |
+        global:
+          hosts:
+            domain: gitlab.example.com
+          psql:
+            host: prod-rw.cnpg-system.svc.cluster.local
+            password:
+              secret: gitlab-db
+              key:
+                password
+          redis:
+            host: gitlab-valkey
+            auth:
+              enabled: false
+          appConfig:
+            object_store:
+              enabled: true
+              proxy_download: true
+              connection:
+                secret: garage-config
+                key: config
+            lfs:
+              bucket: git-lfs
+            artifacts:
+              bucket: gitlab-artifacts
+            uploads:
+              bucket: gitlab-uploads
+            packages:
+              bucket: gitlab-packages
+            terraformState:
+              enabled: true
+              bucket: gitlab-terraform-state
+            dependencyProxy:
+              enabled: true
+              bucket: gitlab-dependency-proxy
+            ciCatalogBundles:
+              enabled: true
+              bucket: gitlab-ci-catalog-bundles
+          insatllCertmanager: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitlab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+

@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitlab-valkey
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: valkey
+    repoURL: https://valkey.io/valkey-helm/
+    targetRevision: 1.1.1
+    helm:
+      values: |
+        persistence:
+          enabled: true
+          storageClass: longhorn-single
+          size: 2Gi
+        deploymentStrategy: Recreate
+        extraConfig: "appendonly yes"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitlab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

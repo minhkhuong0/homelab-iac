@@ -3,5 +3,9 @@ kind: Kustomization
 resources:
   - app.yaml
   - cert.yaml
+  - root-db.yaml
+  - root-db-role.yaml
+  - cnpg-external-secret.yaml
+  - service-account.yaml
 generators:
   - secret-generator.yaml

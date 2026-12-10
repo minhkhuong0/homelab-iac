@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: gitlab
+  namespace: cnpg-system
+spec:
+  cluster:
+    name: prod
+  name: gitlab
+  login: true
+  password:
+    mode: secret
+    secret: gitlab-db

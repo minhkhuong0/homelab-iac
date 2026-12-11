@@ -15,6 +15,7 @@ spec:
           existingSecret:
             secretName: authentik
         server:
+          replicas: 2
           env:
           - name: AUTHENTIK_POSTGRESQL__HOST
             value: prod-rw.cnpg-system.svc.cluster.local

@@ -76,6 +76,12 @@ spec:
             tls:
               enabled: false
           edition: ce
+          shell:
+            port: 2222
+        gitlab:
+          gitlab-shell:
+            traefik:
+              entrypoint: forgejo-ssh
         registry:
           storage:
             secret: garage-registry-config

@@ -50,6 +50,17 @@ spec:
             ciCatalogBundles:
               enabled: true
               bucket: gitlab-ci-catalog-bundles
+            omniauth:
+              enabled: true
+              allowSingleSignOn:
+              - openid_connect
+              autoLinkUser:
+              - openid_connect
+              syncProfileFromProvider:
+              - openid_connect
+              blockAutoCreatedUsers: false
+              providers:
+              - secret: authentik
           gatewayApi:
             enabled: false
             installEnvoy: false

@@ -13,7 +13,7 @@ spec:
       values: |
         global:
           hosts:
-            domain: gitlab.example.com
+            domain: gitlab.nhmk.de
           psql:
             host: prod-rw.cnpg-system.svc.cluster.local
             password:
@@ -48,6 +48,8 @@ spec:
             ciCatalogBundles:
               enabled: true
               bucket: gitlab-ci-catalog-bundles
+          gatewayApi:
+            enabled: false
         insatllCertmanager: false
   destination:
     server: https://kubernetes.default.svc

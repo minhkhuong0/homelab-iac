@@ -25,9 +25,6 @@ spec:
             auth:
               enabled: false
           registry:
-            storage:
-              secret: garage-config
-              key: config
             bucket: gitlab-registry
           appConfig:
             object_store:
@@ -58,7 +55,13 @@ spec:
           gitaly:
             persistence:
               size: 3Gi
+        registry:
+          storage:
+            secret: garage-registry-config
+            key: config
         insatllCertmanager: false
+        upgradeCheck:
+          enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: gitlab

@@ -30,3 +30,8 @@ spec:
         expose:
           default: true
         protocol: TCP
+      gitlab-shell:
+        port: 2322
+        expose:
+          default: true
+        protocol: TCP

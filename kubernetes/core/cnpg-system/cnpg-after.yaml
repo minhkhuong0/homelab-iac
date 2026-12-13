@@ -5,6 +5,9 @@ metadata:
   namespace: cnpg-system
 spec:
   instances: 2
+  postgresql:
+    parameters:
+      max_connections: "200"
   bootstrap:
     recovery:
       source: source

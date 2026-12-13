@@ -82,6 +82,13 @@ spec:
           storage:
             secret: garage-registry-config
             key: config
+        gitlab-runner:
+          runners:
+            config: |
+              [[runners]]
+                [runners.kubernetes]
+                image = "ubuntu:22.04"
+                privileged = true
         installCertmanager: false
         upgradeCheck:
           enabled: false

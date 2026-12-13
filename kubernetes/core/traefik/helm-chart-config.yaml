@@ -6,7 +6,7 @@ metadata:
 spec:
   valuesContent: |-
     deployment:
-      replicas: 2
+      replicas: 4
     service:
       annotations:
         metallb.io/loadBalancerIPs: 10.42.0.254

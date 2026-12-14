@@ -9,4 +9,4 @@ patches:
 images:
   - name: kurz
     newName: forge.nhmk.de/khuong/kurz
-    newTag: d91a40de84433d866ef526909a6e7d14b3b05467
+    newTag: 37a911c06abe99a17194ee80f51479f0c6c12553
